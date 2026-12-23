@@ -1,15 +1,17 @@
-# Business analytics e machine learning
+# Business analytics and machine learning
 
-Anotações e projetos do curso Business Analytics e Machine Learning Para Projetos de Data Science, um dos seis da Formação Cientista de Dados 4.0 da Data Science Academy.
+**English** · [Português](README.pt-BR.md)
 
-Mesmo método dos outros cursos: cada projeto parte de uma pergunta de negócio, os modelos são comparados com a referência mais simples e avaliados do jeito que seriam usados, e os erros do material ficam documentados junto com a correção.
+Notes and projects from the course Business Analytics and Machine Learning for Data Science Projects, one of the six courses in the Data Science Academy's Data Scientist 4.0 program.
 
-## Projetos
+Each project starts from a business question. Models are compared against the simplest reasonable baseline and evaluated the way they would actually be used. Notebook text and charts are in Portuguese; code, file names and comments are in English.
 
-| # | projeto | técnicas | o que saiu dele |
+## Projects
+
+| # | project | techniques | outcome |
 |---|---|---|---|
 
-## Como rodar
+## Running it
 
 ```
 python -m venv .venv
