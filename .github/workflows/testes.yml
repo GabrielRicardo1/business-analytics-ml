@@ -36,4 +36,4 @@ jobs:
           node-version: '22'
       - run: pip install -r requirements.txt
       - run: pytest -q
-      - run: node --test projects/01-rfm-segmentation/dashboard/
+      - run: node --test projects/01-rfm-segmentation/dashboard/i18n.test.mjs

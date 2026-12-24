@@ -35,7 +35,7 @@ python -m venv .venv
 .venv\Scripts\activate           # Linux/Mac: source .venv/bin/activate
 pip install -r requirements.txt
 python -m pytest
-node --test projects/01-rfm-segmentation/dashboard/
+node --test projects/01-rfm-segmentation/dashboard/i18n.test.mjs
 jupyter lab
 ```
 
