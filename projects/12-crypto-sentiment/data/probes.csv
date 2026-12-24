@@ -1,0 +1,15 @@
+probe,kind,text,sentiment
+1,negação,O mercado de criptomoedas está crescendo.,Positivo
+2,negação,O mercado de criptomoedas não está crescendo.,Negativo
+3,negação,Investidores estão otimistas com o futuro do Bitcoin.,Positivo
+4,negação,Investidores não estão otimistas com o futuro do Bitcoin.,Negativo
+5,número,Bitcoin sobe 20% em uma semana.,Positivo
+6,número,Bitcoin cai 20% em uma semana.,Negativo
+7,número,Ethereum perde 35% do valor desde janeiro.,Negativo
+8,número,Fundo de bitcoin recebe US$ 2 bilhões em aportes no mês.,Positivo
+9,manchete,Exchange decreta falência e congela os saques dos clientes.,Negativo
+10,manchete,SEC processa corretora por oferta irregular de tokens.,Negativo
+11,manchete,Grande gestora lança fundo de bitcoin para investidores de varejo.,Positivo
+12,manchete,Ethereum dispara após aprovação de ETF nos Estados Unidos.,Positivo
+13,manchete,Banco Central divulga o calendário de testes do Drex.,Neutro
+14,manchete,Corretora passa a listar nova criptomoeda nesta segunda-feira.,Neutro
