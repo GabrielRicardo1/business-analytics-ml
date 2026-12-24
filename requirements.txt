@@ -14,3 +14,5 @@ jupyter
 pytest
 catboost
 plotly
+psycopg[binary]
+duckdb>=2.0

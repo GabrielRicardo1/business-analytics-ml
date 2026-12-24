@@ -1,0 +1,11 @@
+product_id,product,recommendation,invents_history,wrong_fact,quote
+1,Smartphone,buy_more,True,,"recomendamos que você reabasteça com 50 unidades"
+2,Laptop,buy_more,True,"diz que as vendas passam da previsão de 30; foram 3 unidades","Sugiro aumentar a quantidade reabastecida para 40-50 unidades"
+3,"TV 55""",cut,True,"fornecedor A; é o B","recomendamos que a empresa mantenha o estoque atualizado em torno de 15-20 unidades"
+4,Caixa de Som Bluetooth,keep,False,"trata a previsão igual ao estoque como sinal de acerto","parece que o estoque está otimizado"
+5,Tablet,keep,False,"fornecedor não informado; é o D","pode ser considerado razoável para um produto com uma demanda estável"
+11,Camisa Polo,keep,False,"trata a previsão igual ao estoque como sinal de demanda estável","parece estar em harmonia com a demanda prevista"
+12,Calça Jeans,keep,True,,"recomendo que o estoque do Calça Jeans seja mantido em torno de 60 unidades"
+13,Tênis Esportivo,keep,True,,"não há necessidade de reabastecer no momento"
+14,Jaqueta de Couro,cut,False,,"Manter 50% do estoque (40 unidades) e realizar um reabastecimento de 30 unidades nos próximos 3 meses"
+15,Meias 3 pares,buy_more,True,"diz que foram vendidas 130 unidades; foram 9","recomendamos reabastecer com 20 unidades adicionais"

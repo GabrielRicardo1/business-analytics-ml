@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title data-i18n="meta.titulo">Segmentos RFM dos clientes da Olist</title>
+<meta name="description" data-i18n-attr="content:meta.descricao" content="Dashboard da segmentação RFM dos clientes da Olist, com o teste de recompra de cada segmento.">
+<script>try{if(localStorage.getItem("lang")==="en"){document.documentElement.lang="en";document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending")},3000)}}catch(e){}</script>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-0: #f6f6f4;
+  --surface-1: #ffffff;
+  --border: #e3e3e0;
+  --grid: #ececea;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --accent: #1b64be;
+  --mark: #257de0;
+  --mark-off: #c9cfd8;
+  --ref: #191919;
+  --seq-0: #f1f6fd; --seq-1: #cce3fd; --seq-2: #9dc8f7; --seq-3: #6aabf1; --seq-4: #338ced; --seq-5: #2370cd; --seq-6: #1757ac; --seq-7: #0e3d7e;
+  --ink-low: #191919; --ink-high: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  .viz-root {
+    color-scheme: dark;
+    --surface-0: #111111; --surface-1: #191919; --border: #2e2e2e; --grid: #262626;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --accent: #6aabf1;
+    --mark: #338ced; --mark-off: #3a3f47; --ref: #efefef;
+    --seq-0: #1d2633; --seq-1: #0e3d7e; --seq-2: #0f4a96; --seq-3: #1757ac; --seq-4: #1b64be; --seq-5: #2370cd; --seq-6: #338ced; --seq-7: #6aabf1;
+    --ink-low: #ffffff; --ink-high: #0b0b0b;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root {
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--surface-0); color: var(--text-primary); min-height: 100vh;
+}
+.page { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
+h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 15px; margin: 0 0 10px; }
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.lang { display: flex; align-items: center; gap: 2px; flex-shrink: 0; font-size: 13px; color: var(--text-secondary); }
+.lang button {
+  font: inherit; color: var(--text-secondary); background: none; cursor: pointer;
+  border: 1px solid transparent; border-radius: 6px; padding: 4px 8px;
+}
+.lang button:hover { color: var(--accent); }
+.lang button[aria-pressed="true"] { color: var(--accent); background: var(--surface-1); border-color: var(--border); font-weight: 600; }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.i18n-pending body { visibility: hidden; }
+.sub { color: var(--text-secondary); margin: 0 0 20px; max-width: 800px; }
+.footer a { color: var(--accent); }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: center; padding: 12px 16px; margin-bottom: 14px; }
+.group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.group > span:first-child { font-size: 13px; color: var(--text-secondary); margin-right: 4px; }
+.option {
+  font: inherit; font-size: 13.5px; color: var(--text-primary); background: var(--surface-0); cursor: pointer;
+  border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px;
+}
+.option[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.summary { margin: 0 0 16px; font-size: 15.5px; }
+.summary b { font-variant-numeric: tabular-nums; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+.note { color: var(--text-secondary); font-size: 13px; margin: -4px 0 12px; }
+.bars { display: flex; flex-direction: column; gap: 4px; }
+.bar {
+  display: grid; grid-template-columns: 170px minmax(0, 1fr) 128px; gap: 10px; align-items: center;
+  font: inherit; font-size: 13.5px; color: var(--text-primary); text-align: left;
+  background: none; border: 0; border-radius: 6px; padding: 5px 4px; cursor: pointer; width: 100%;
+}
+.bar:hover { background: var(--surface-0); }
+.bar .track { height: 16px; }
+.bar .track div { height: 100%; background: var(--mark-off); border-radius: 0 3px 3px 0; min-width: 1px; }
+.bar[aria-pressed="true"] .track div { background: var(--mark); }
+.bar[aria-pressed="true"] .label { font-weight: 650; }
+.bar .val { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar .val small { color: var(--text-secondary); margin-left: 6px; font-size: 12px; }
+@media (max-width: 460px) { .bar { grid-template-columns: 116px minmax(0, 1fr) 84px; gap: 6px; } .bar .val small { display: none; } }
+#detail h2 { font-size: 18px; margin-bottom: 12px; }
+#detail dl { margin: 0; }
+#detail dt { font-size: 12.5px; color: var(--text-secondary); margin-top: 12px; }
+#detail dt:first-child { margin-top: 0; }
+#detail dd { margin: 2px 0 0; }
+#detail p { margin: 12px 0 0; }
+#detail b { font-variant-numeric: tabular-nums; }
+.heat { width: 100%; border-collapse: separate; border-spacing: 3px; font-size: 13px; table-layout: fixed; }
+.heat th { font-weight: 500; color: var(--text-secondary); font-size: 12px; padding: 4px; text-align: center; }
+.heat th[scope="row"] { text-align: left; width: 34%; }
+.heat td { text-align: center; padding: 12px 4px; border-radius: 4px; font-variant-numeric: tabular-nums; position: relative; }
+.heat td { color: var(--ink-low); }
+.heat td.high { color: var(--ink-high); }
+.heat td.on { outline: 2px solid var(--ref); outline-offset: -2px; }
+.heat .axis { font-size: 12px; color: var(--text-secondary); }
+@media (max-width: 480px) {
+  .heat { font-size: 11px; border-spacing: 2px; }
+  .heat th { font-size: 11px; padding: 3px 1px; }
+  .heat th[scope="row"] { width: 22%; }
+  .heat td { padding: 10px 1px; }
+}
+#g-rebuy { width: 100%; display: block; }
+#g-rebuy text { fill: var(--text-primary); font-size: 12.5px; }
+#g-rebuy text.dim { fill: var(--text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+#g-rebuy .gridline { stroke: var(--grid); }
+#g-rebuy .ref { stroke: var(--ref); stroke-width: 1; }
+#g-rebuy rect.m { fill: var(--mark-off); }
+#g-rebuy rect.m.on { fill: var(--mark); }
+#g-rebuy rect.hit { fill: transparent; cursor: pointer; }
+.table-scroll { overflow-x: auto; }
+table.segs { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+table.segs th { text-align: left; font-weight: 600; color: var(--text-secondary); font-size: 12px; border-bottom: 1px solid var(--border); padding: 6px 8px; vertical-align: bottom; }
+table.segs td { padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.segs td.n, table.segs th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.segs td.act { color: var(--text-secondary); min-width: 260px; }
+table.segs tr.on td:first-child { font-weight: 650; }
+.footer { color: var(--text-secondary); font-size: 12.5px; margin-top: 22px; max-width: 900px; }
+.tip {
+  position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 6px; padding: 6px 9px; font-size: 13px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.12); display: none; z-index: 10; max-width: 280px;
+}
+</style>
+</head>
+<body>
+<div class="viz-root">
+<div class="page">
+  <div class="top">
+    <h1 data-i18n="titulo">Segmentos RFM dos clientes da Olist</h1>
+    <div class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:idioma.grupo">
+      <button type="button" lang="pt-BR" data-lang="pt-BR" aria-label="Português (Brasil)" aria-pressed="true">PT-BR</button>
+      <span aria-hidden="true">|</span>
+      <button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <p class="sub" data-i18n="subtitulo">Clientes de um marketplace brasileiro que compraram entre setembro de 2016 e agosto de 2018, segmentados por recência, frequência e valor. Escolha uma região ou clique num segmento para ver a regra, os números e o que fazer com ele.</p>
+
+  <div class="card filters">
+    <div class="group" role="group" aria-labelledby="lbl-region">
+      <span id="lbl-region" data-i18n="filtro.regiao">Região</span>
+      <span id="regions" class="group" data-i18n-js></span>
+    </div>
+    <div class="group" role="group" aria-labelledby="lbl-measure">
+      <span id="lbl-measure" data-i18n="filtro.medida">Medida</span>
+      <button type="button" class="option" data-measure="customers" aria-pressed="true" data-i18n="medida.clientes">Clientes</button>
+      <button type="button" class="option" data-measure="revenue" aria-pressed="false" data-i18n="medida.receita">Receita</button>
+    </div>
+    <div class="group" role="group" aria-labelledby="lbl-cutoff">
+      <span id="lbl-cutoff" data-i18n="filtro.corte">Corte</span>
+      <span id="cutoffs" class="group" data-i18n-js></span>
+    </div>
+  </div>
+
+  <p class="summary" id="summary" aria-live="polite" data-i18n-js></p>
+
+  <div class="grid2">
+    <section class="card">
+      <h2 data-i18n="graf.segmentos">Segmentos</h2>
+      <div class="bars" id="bars" data-i18n-js></div>
+    </section>
+    <section class="card" id="detail" aria-live="polite" data-i18n-js></section>
+  </div>
+
+  <div class="grid2">
+    <section class="card">
+      <h2 data-i18n="graf.grade">Recência e gasto</h2>
+      <p class="note" data-i18n="graf.grade.nota">Clientes, ou receita, por tempo desde a última compra e quartil de gasto total. O contorno marca as casas onde está o segmento escolhido.</p>
+      <table class="heat" id="heat" aria-label="Tabela de clientes por tempo desde a última compra e faixa de gasto" data-i18n-attr="aria-label:grade.aria" data-i18n-js></table>
+    </section>
+    <section class="card">
+      <h2 data-i18n="graf.recompra">Voltaram a comprar em seis meses</h2>
+      <p class="note" data-i18n="graf.recompra.nota">Segmentos montados só com o que se sabia na data do corte. A barra é a parte de cada segmento que comprou de novo nos seis meses seguintes, ao lado do número de clientes que havia nele; a linha é a média da seleção. Em regiões pequenas as taxas saem de poucos clientes.</p>
+      <svg id="g-rebuy" role="img" data-i18n-js></svg>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2 data-i18n="tabela.titulo">Todos os segmentos</h2>
+    <div class="table-scroll">
+      <table class="segs">
+        <thead><tr>
+          <th data-i18n="tabela.segmento">Segmento</th>
+          <th class="n" data-i18n="tabela.clientes">Clientes</th>
+          <th class="n" data-i18n="tabela.receita">Receita</th>
+          <th class="n" data-i18n="tabela.ticket">Gasto médio</th>
+          <th class="n" data-i18n="tabela.recencia">Dias desde a última compra</th>
+          <th class="n" data-i18n="tabela.recompra">Recompra em seis meses</th>
+          <th data-i18n="tabela.acao">O que fazer</th>
+        </tr></thead>
+        <tbody id="rows" data-i18n-js></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="footer" data-i18n-html="rodape">Dados: <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Brazilian E-Commerce Public Dataset by Olist</a> (CC BY-NC-SA 4.0), na versão preparada pela Data Science Academy, com pedidos cancelados fora. Data de referência: 4/9/2018. Cálculo, testes e notebook no <a href="https://github.com/GabrielRicardo1/business-analytics-ml/tree/main/projects/01-rfm-segmentation">projeto 1 do repositório business-analytics-ml</a>.</p>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+</div>
+
+<script src="i18n/pt-BR.js"></script>
+<script src="i18n/en.js"></script>
+<script src="i18n.js"></script>
+<script src="data.js"></script>
+<script src="aggregate.js"></script>
+<script>
+(function () {
+  const D = window.RFM_DATA;
+  const A = window.RFM;
+  const { t } = window.i18n;
+  const REGIONS = ['all', 'N', 'NE', 'CO', 'SE', 'S'];
+  const state = { region: 'all', measure: 'customers', segment: 'repeat_active', cutoff: D.backtests[D.backtests.length - 1].cutoff };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const int = (x) => window.i18n.number(Math.round(x));
+  const pct = (x, digits) => window.i18n.number(x, { style: 'percent', minimumFractionDigits: digits ?? 1, maximumFractionDigits: digits ?? 1 });
+  const brl = (x, opts) => window.i18n.number(x, { style: 'currency', currency: 'BRL', ...opts });
+  const brlShort = (x) => brl(x, { notation: 'compact', minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const segName = (s) => t('seg.' + s + '.nome');
+
+  function quartileLabel(q) {
+    const e = D.monetary_edges;
+    const f = (x) => brl(x, { maximumFractionDigits: 0 });
+    return t('quartil.' + q, { min: f(e[q - 2] ?? 0), max: f(e[q - 1] ?? 0) });
+  }
+
+  // ---- tooltip
+  const tip = $('tip');
+  function showTip(e, html) {
+    tip.innerHTML = html;
+    tip.style.display = 'block';
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = e.clientX + 14, y = e.clientY + 14;
+    if (x + w > window.innerWidth - 8) x = e.clientX - w - 14;
+    if (y + h > window.innerHeight - 8) y = e.clientY - h - 14;
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+  }
+  const hideTip = () => { tip.style.display = 'none'; };
+
+  // ---- filters
+  function drawFilters() {
+    $('regions').innerHTML = REGIONS.map((r) =>
+      `<button type="button" class="option" data-region="${r}" aria-pressed="${r === state.region}">${esc(t('regiao.' + r))}</button>`).join('');
+    $('cutoffs').innerHTML = D.backtests.map((b) =>
+      `<button type="button" class="option" data-cutoff="${b.cutoff}" aria-pressed="${b.cutoff === state.cutoff}">${esc(t('corte.' + b.cutoff))}</button>`).join('');
+    document.querySelectorAll('[data-measure]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.measure === state.measure)));
+  }
+
+  document.addEventListener('click', (e) => {
+    const r = e.target.closest('[data-region]');
+    const m = e.target.closest('[data-measure]');
+    const c = e.target.closest('[data-cutoff]');
+    const s = e.target.closest('[data-segment]');
+    if (r) state.region = r.dataset.region;
+    else if (m) state.measure = m.dataset.measure;
+    else if (c) state.cutoff = c.dataset.cutoff;
+    else if (s) state.segment = s.dataset.segment;
+    else return;
+    draw();
+  });
+
+  // ---- summary and segment bars
+  function drawSummary(all) {
+    $('summary').innerHTML = t('resumo', { clientes: int(all.customers), receita: brlShort(all.revenue), recorrentes: pct(all.repeatShare) });
+  }
+
+  function drawBars(seg) {
+    const key = state.measure;
+    const max = Math.max(...D.segments.map((s) => seg[s][key]), 1);
+    $('bars').innerHTML = D.segments.map((s) => {
+      const o = seg[s];
+      const share = key === 'customers' ? o.customersShare : o.revenueShare;
+      const value = key === 'customers' ? int(o.customers) : brlShort(o.revenue);
+      const aria = t('barra.aria', { nome: segName(s), valor: value, pct: pct(share) });
+      return `<button type="button" class="bar" data-segment="${s}" aria-pressed="${s === state.segment}" aria-label="${esc(aria)}">
+        <span class="label">${esc(segName(s))}</span>
+        <span class="track"><div style="width:${(100 * o[key] / max).toFixed(2)}%"></div></span>
+        <span class="val">${value}<small>${pct(share)}</small></span></button>`;
+    }).join('');
+  }
+
+  // ---- detail card
+  function drawDetail(seg, rebuy) {
+    const s = state.segment;
+    const o = seg[s];
+    const r = rebuy.segments[s];
+    const corte = t('corte.' + state.cutoff);
+    let numbers = o.customers
+      ? t('detalhe.numeros', {
+          clientes: int(o.customers), pctClientes: pct(o.customersShare), receita: brlShort(o.revenue),
+          pctReceita: pct(o.revenueShare), ticket: brl(o.ticket, { maximumFractionDigits: 0 }), recencia: int(o.recencyMean),
+        })
+      : t('detalhe.vazio');
+    const rebuyText = r.rate === null
+      ? t('detalhe.recompra.vazio', { corte })
+      : t('detalhe.recompra', { corte, taxa: pct(r.rate), base: pct(rebuy.rate) });
+    $('detail').innerHTML = `<h2>${esc(segName(s))}</h2>
+      <dl><dt>${esc(t('detalhe.regra'))}</dt><dd>${esc(t('seg.' + s + '.regra'))}</dd>
+      <dt>${esc(t('detalhe.acao'))}</dt><dd>${esc(t('seg.' + s + '.acao'))}</dd></dl>
+      <p>${numbers}</p><p>${esc(rebuyText)}</p>`;
+  }
+
+  // ---- recency x spend grid
+  const dark = window.matchMedia('(prefers-color-scheme: dark)');
+  dark.addEventListener('change', () => draw());
+
+  function drawHeat(cells) {
+    const all = A.grid(D, cells, null, state.measure);
+    const mine = A.grid(D, cells, state.segment);
+    const counts = A.grid(D, cells);
+    const revenue = A.grid(D, cells, null, 'revenue');
+    const max = Math.max(...all.flat(), 1);
+    const head = `<tr><th></th>${[1, 2, 3, 4].map((q) => `<th scope="col">${esc(quartileLabel(q))}</th>`).join('')}</tr>`;
+    const body = D.r_bands.map((band, i) => `<tr><th scope="row">${esc(t('faixa.' + band))}</th>${all[i].map((n, j) => {
+      const level = n ? Math.min(7, 1 + Math.floor(6.999 * n / max)) : 0;
+      const tipText = t('dica.celula', { clientes: int(counts[i][j]), receita: brlShort(revenue[i][j]), faixa: t('faixa.' + band), quartil: quartileLabel(j + 1) });
+      const high = dark.matches ? level >= 6 : level >= 4;
+      const shown = state.measure === 'customers' ? int(n) : brlShort(n);
+      return `<td style="background:var(--seq-${level})" class="${high ? 'high' : ''} ${mine[i][j] ? 'on' : ''}" data-tip="${esc(tipText)}">${shown}</td>`;
+    }).join('')}</tr>`).join('');
+    $('heat').innerHTML = `<caption class="axis" style="caption-side:bottom;text-align:right;padding-top:6px">${esc(t('grade.linhas'))} / ${esc(t('grade.colunas'))}</caption>${head}${body}`;
+  }
+
+  $('heat').addEventListener('mousemove', (e) => {
+    const td = e.target.closest('td[data-tip]');
+    if (td) showTip(e, esc(td.dataset.tip)); else hideTip();
+  });
+  $('heat').addEventListener('mouseleave', hideTip);
+
+  // ---- repurchase chart
+  function drawRebuy(rebuy) {
+    const svg = $('g-rebuy');
+    const W = svg.clientWidth || 520;
+    // narrow screens: segment name above its bar instead of beside it
+    const narrow = W < 480;
+    const rowH = narrow ? 40 : 30, top = 22, left = narrow ? 0 : 150, right = narrow ? 92 : 120;
+    const H = top + rowH * D.segments.length + 26;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.setAttribute('height', H);
+    const max = Math.max(0.02, ...D.segments.map((s) => rebuy.segments[s].rate || 0)) * 1.08;
+    const x = (v) => left + (W - left - right) * v / max;
+    let out = '';
+    const minGap = 46;
+    const step = [0.01, 0.02, 0.05, 0.1].find((st) => x(st) - x(0) >= minGap) || 0.1;
+    for (let v = 0; v <= max + 1e-9; v += step) {
+      out += `<line class="gridline" x1="${x(v)}" x2="${x(v)}" y1="${top - 4}" y2="${H - 22}"/>`;
+      out += `<text class="dim" x="${x(v)}" y="${H - 6}" text-anchor="${v === 0 && narrow ? 'start' : 'middle'}">${pct(v, 0)}</text>`;
+    }
+    D.segments.forEach((s, i) => {
+      const r = rebuy.segments[s];
+      const y = top + i * rowH;
+      const on = s === state.segment;
+      const barY = narrow ? y + 20 : y + 7, barH = narrow ? 13 : rowH - 14, textY = narrow ? y + 31 : y + rowH / 2 + 4;
+      out += narrow
+        ? `<text x="0" y="${y + 14}" style="font-weight:${on ? 650 : 400}">${esc(segName(s))}</text>`
+        : `<text x="${left - 10}" y="${y + rowH / 2 + 4}" text-anchor="end" style="font-weight:${on ? 650 : 400}">${esc(segName(s))}</text>`;
+      if (r.rate !== null) {
+        out += `<rect class="m ${on ? 'on' : ''}" x="${left}" y="${barY}" width="${Math.max(1, x(r.rate) - left)}" height="${barH}" rx="2"/>`;
+        out += `<text class="dim" x="${Math.max(x(r.rate), x(rebuy.rate)) + 6}" y="${textY}">${esc(t('recompra.rotulo', { taxa: pct(r.rate), clientes: int(r.customers) }))}</text>`;
+      } else {
+        out += `<text class="dim" x="${x(rebuy.rate) + 6}" y="${textY}">${esc(t('recompra.sem'))}</text>`;
+      }
+      const tipText = r.rate === null ? segName(s) + ': ' + t('recompra.sem')
+        : t('dica.recompra', { nome: segName(s), compradores: int(r.buyers), clientes: int(r.customers), taxa: pct(r.rate) });
+      out += `<rect class="hit" x="0" y="${y}" width="${W}" height="${rowH}" data-segment="${s}" data-tip="${esc(tipText)}"/>`;
+    });
+    if (narrow) {
+      D.segments.forEach((s, i) => {
+        const y = top + i * rowH + 18;
+        out += `<line class="ref" x1="${x(rebuy.rate)}" x2="${x(rebuy.rate)}" y1="${y}" y2="${y + 17}"/>`;
+      });
+    } else {
+      out += `<line class="ref" x1="${x(rebuy.rate)}" x2="${x(rebuy.rate)}" y1="${top - 4}" y2="${H - 22}"/>`;
+    }
+    out += `<text class="dim" x="${x(rebuy.rate) + 4}" y="${top - 8}">${esc(t('recompra.media', { taxa: pct(rebuy.rate) }))}</text>`;
+    svg.innerHTML = out;
+    svg.setAttribute('aria-label', t('graf.recompra') + '. ' + D.segments.map((s) =>
+      segName(s) + ': ' + (rebuy.segments[s].rate === null ? t('recompra.sem') : pct(rebuy.segments[s].rate))).join('; '));
+  }
+
+  $('g-rebuy').addEventListener('mousemove', (e) => {
+    const r = e.target.closest('rect[data-tip]');
+    if (r) showTip(e, esc(r.dataset.tip)); else hideTip();
+  });
+  $('g-rebuy').addEventListener('mouseleave', hideTip);
+
+  // ---- table
+  function drawTable(seg) {
+    const rebuy = A.repurchase(D, state.cutoff, state.region);
+    $('rows').innerHTML = D.segments.map((s) => {
+      const o = seg[s], r = rebuy.segments[s];
+      return `<tr class="${s === state.segment ? 'on' : ''}">
+        <td>${esc(segName(s))}</td>
+        <td class="n">${int(o.customers)}</td>
+        <td class="n">${brlShort(o.revenue)}</td>
+        <td class="n">${o.customers ? brl(o.ticket, { maximumFractionDigits: 0 }) : ''}</td>
+        <td class="n">${o.customers ? int(o.recencyMean) : ''}</td>
+        <td class="n">${r.rate === null ? '' : pct(r.rate)}</td>
+        <td class="act">${esc(t('seg.' + s + '.acao'))}</td></tr>`;
+    }).join('');
+  }
+
+  function draw() {
+    hideTip();
+    const cells = A.cellsFor(D, state.region);
+    const all = A.totals(cells);
+    const seg = A.bySegment(D, cells);
+    const rebuy = A.repurchase(D, state.cutoff, state.region);
+    drawFilters();
+    drawSummary(all);
+    drawBars(seg);
+    drawDetail(seg, rebuy);
+    drawHeat(cells);
+    drawRebuy(rebuy);
+    drawTable(seg);
+  }
+
+  window.i18n.onChange(draw);
+  let resizeTimer;
+  window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => drawRebuy(A.repurchase(D, state.cutoff, state.region)), 120); });
+  draw();
+})();
+</script>
+</body>
+</html>
