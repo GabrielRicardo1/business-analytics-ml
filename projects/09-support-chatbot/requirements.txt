@@ -1,0 +1,6 @@
+# Extra packages for the app and the notebook (support_bot.py and its tests only need the root requirements).
+# sentence-transformers pulls in torch; on a CPU-only machine install torch from
+# https://download.pytorch.org/whl/cpu first to skip the CUDA wheels.
+streamlit
+sentence-transformers
+llama-index-core

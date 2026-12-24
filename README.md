@@ -15,6 +15,7 @@ Each project starts from a business question. Models are compared against the si
 | 04 | [Google and Microsoft building footprints in DuckDB](projects/04-open-buildings-duckdb) | DuckDB spatial on GeoParquet in S3, row-group pruning on bbox statistics, spatial joins, shape IoU and offset-direction test, per-cell precision thresholds | A Belo Horizonte box comes off S3 in 22 s reading 1.1% of Brazil's 18.5 GB; at least 14,000 of Lesotho's Microsoft footprints (9.5%) are copies of Google ones shifted about 6 m, which the merge rule lets through; 35% to 39% of Brazil's Google footprints clear their cell's 90% precision threshold |
 | 06 | [A/B test on a geographic campaign](projects/06-geo-ab-test) | two-proportion z test, Newcombe interval, power and sample size, permutation chi-square, point-in-polygon with Natural Earth, spline logistic regression | A and B are a random split, not regions; by continent, latitude band or a smooth surface there is no sign that conversion varied with location (p 0.19 to 0.97), and the test only sees differences above 8.4 points |
 | 07 | [Seasonal demand and stock with SQL and an LLM](projects/07-seasonal-demand-llm) | DuckDB with the course schema and foreign keys, per-product SQL facts, stock cover, Poisson stockout risk per season, data consistency checks, LLM writer behind an interface with a number check against the facts | The course sends Llama 3 one sentence per product with no dates and units formatted as dollars; of its ten answers three say buy more, nine read units as money and seven contain numbers not in the prompt. The forecast table is a copy of stock, and no product has less than 250 days of cover |
+| 09 | [Support chatbot with recommendations](projects/09-support-chatbot) | FAQ retrieval with TF-IDF and multilingual embeddings (e5-small), evaluation set of rewordings and out-of-scope questions, cross-validated handoff threshold, related-question suggestions, Streamlit app without an LLM | The course's vector store selects nothing (2 chunks, top-2: every question gets the whole FAQ); its English embedding model finds the right pair for 52% to 67% of reworded questions against 87% to 90% for e5-small, and wrapping the question in the course prompt drops every retriever (e5 to 55%) |
 
 ![Six-month repurchase backtest, project 1](projects/01-rfm-segmentation/figures/backtest.png)
 
@@ -40,3 +41,5 @@ jupyter lab
 ```
 
 The warehouse tests need a PostgreSQL reachable through `WAREHOUSE_DSN` and are skipped without one; CI runs them against a Postgres service container.
+
+The project 9 app and notebook have their own `requirements.txt` (Streamlit and sentence-transformers, which pulls in torch); its tests run without them.

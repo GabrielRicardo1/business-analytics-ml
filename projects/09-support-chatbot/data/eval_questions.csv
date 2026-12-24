@@ -1,0 +1,81 @@
+query,faq_id,kind
+Que horas a loja abre no domingo?,1,paraphrase
+Vocês abrem aos sábados?,1,paraphrase
+Até que horas posso ir na loja durante a semana?,1,paraphrase
+Onde vejo em que pé está minha compra?,2,paraphrase
+Quero rastrear minha encomenda,2,paraphrase
+Meu pedido já saiu? Como consulto o status?,2,paraphrase
+"Comprei uma camisa que não serviu, consigo trocar?",3,paraphrase
+Qual o prazo para devolução?,3,paraphrase
+"Me arrependi da compra, posso devolver?",3,paraphrase
+Tem frete gratuito?,4,paraphrase
+A partir de quanto a entrega sai de graça?,4,paraphrase
+Quanto custa a entrega de um pedido de R$ 50?,4,paraphrase
+Posso pagar com Pix?,5,paraphrase
+Vocês aceitam boleto?,5,paraphrase
+Quais meios de pagamento vocês aceitam?,5,paraphrase
+Qual o telefone de vocês?,6,paraphrase
+Tem algum e-mail para falar com o suporte?,6,paraphrase
+Preciso falar com um atendente,6,paraphrase
+"Desisti do pedido, como cancelo?",7,paraphrase
+Consigo cancelar uma compra que acabei de fazer?,7,paraphrase
+Quero anular meu pedido antes de ele ser enviado,7,paraphrase
+Onde coloco o código promocional?,8,paraphrase
+"Tenho um cupom, como uso?",8,paraphrase
+Como aplico um código de desconto na compra?,8,paraphrase
+Vocês embrulham para presente?,9,paraphrase
+Dá para mandar o produto embrulhado?,9,paraphrase
+Quanto custa o papel de presente?,9,paraphrase
+Como funciona o programa de pontos?,10,paraphrase
+Quero participar do clube de fidelidade,10,paraphrase
+Ganho pontos quando compro?,10,paraphrase
+O produto tem garantia?,11,paraphrase
+Por quanto tempo a garantia cobre?,11,paraphrase
+O celular que comprei tem garantia do fabricante?,11,paraphrase
+"Errei o endereço no pedido, dá para mudar?",12,paraphrase
+"Mudei de casa, posso trocar o endereço da entrega?",12,paraphrase
+Como corrijo o endereço de entrega de uma compra?,12,paraphrase
+Vocês têm vale-presente?,13,paraphrase
+Quero dar um gift card de presente,13,paraphrase
+Onde compro um cartão presente?,13,paraphrase
+Como sei se tem o produto no estoque?,14,paraphrase
+Esse item está disponível?,14,paraphrase
+O produto acabou? Como confirmo a disponibilidade?,14,paraphrase
+Posso comprar no site e buscar na loja?,15,paraphrase
+Vocês têm retirada na loja?,15,paraphrase
+Como funciona o clique e retire?,15,paraphrase
+Vocês entregam em Portugal?,16,paraphrase
+Fazem envio para fora do Brasil?,16,paraphrase
+Entregam no exterior?,16,paraphrase
+"Meu produto chegou quebrado, e agora?",17,paraphrase
+Recebi um item com defeito,17,paraphrase
+"O aparelho veio com problema, quero o reembolso",17,paraphrase
+Vocês consertam produtos?,18,paraphrase
+Onde levo meu aparelho para conserto?,18,paraphrase
+Tem assistência técnica própria?,18,paraphrase
+"Esqueci minha senha, como troco?",19,paraphrase
+Como mudo a senha da minha conta?,19,paraphrase
+Quero redefinir a senha do site,19,paraphrase
+Como assino a newsletter?,20,paraphrase
+Quero receber promoções por e-mail,20,paraphrase
+Onde me cadastro para receber novidades?,20,paraphrase
+Dá para parcelar no cartão de crédito?,,near_miss
+Qual o prazo de entrega para São Paulo?,,near_miss
+Vocês entregam no mesmo dia?,,near_miss
+Como emito a segunda via do boleto?,,near_miss
+Qual o endereço da loja mais próxima?,,near_miss
+Como excluo minha conta?,,near_miss
+Vocês aceitam criptomoedas?,,near_miss
+Tem estacionamento na loja?,,near_miss
+Os pontos do programa de fidelidade expiram?,,near_miss
+Vocês fazem instalação do produto em casa?,,near_miss
+Vocês vendem garantia estendida?,,near_miss
+Quanto tempo demora o reembolso?,,near_miss
+Como peço a nota fiscal da compra?,,near_miss
+Vocês têm vagas de emprego?,,unrelated
+Qual o CNPJ da empresa?,,unrelated
+Vocês vendem no atacado?,,unrelated
+O site está fora do ar?,,unrelated
+Qual a previsão do tempo para amanhã?,,unrelated
+Me recomenda um notebook para programar,,unrelated
+Quem ganhou o jogo ontem?,,unrelated
