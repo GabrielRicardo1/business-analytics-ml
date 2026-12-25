@@ -13,12 +13,12 @@ Segui as 15 etapas do curso, usando a gravação de cada janela.
 | | curso | aqui |
 |---|---|---|
 | divisão | janelas sorteadas, sem semente: 100% das janelas de teste têm irmãs da mesma gravação no treino | por gravação (350/75/75), estratificada pela classe |
-| regressão logística | 178 leituras cruas, AUC 0,55 | 0,51 com as leituras cruas; 0,994 com seis resumos de amplitude |
+| regressão logística | 178 leituras cruas, AUC 0,55 | AUC na validação de 0,51 com as leituras cruas; 0,994 com seis resumos de amplitude |
 | balanceamento | undersampling 50/50 | nenhum: o undersampling descarta 60% do treino, dá a mesma AUC e só desloca o limiar |
 | seleção | fica com o XGBoost otimizado mesmo com AUC menor que o padrão | bootstrap por gravação: XGBoost e regressão logística com seis atributos não se separam; a busca melhora 0,001 |
-| avaliação | métricas por janela com limiar 0,5 | AUC 0,990 no teste, alarmes falsos por hora e decisão por gravação |
+| avaliação | métricas por janela com limiar 0,5 | AUC no teste de 0,990 no XGBoost e 0,986 na regressão logística com seis atributos, alarmes falsos por hora e decisão por gravação |
 
-- **Por que o modelo linear falha.** Cada coluna é uma posição na janela e a onda começa em qualquer ponto: a média de cada posição é perto de zero nas duas classes, e o que separa a crise é o espalhamento, cinco vezes maior. Com o desvio padrão, o comprimento da linha e mais quatro resumos, a regressão logística chega a AUC 0,994.
+- **Por que o modelo linear falha.** Cada coluna é uma posição na janela e a onda começa em qualquer ponto: a média de cada posição é perto de zero nas duas classes, e o que separa a crise é o espalhamento, cinco vezes maior. Com o desvio padrão, o comprimento da linha e mais quatro resumos, a regressão logística chega a AUC 0,994 na validação, perto do XGBoost (0,996). No teste, a regressão logística fica em 0,986 e o XGBoost em 0,990.
 - **Separar por gravação muda pouco aqui.** A validação cruzada vai de 0,9956 (janelas embaralhadas) para 0,9947 (gravações separadas). A hipótese de vazamento grande não se confirmou: a amplitude da crise é parecida entre gravações.
 - **Onde estão os erros.** Quase todos os alarmes falsos vêm de registros da zona epileptogênica fora da crise (6,4% das janelas dessa classe); nos voluntários saudáveis, zero.
 - **Alarmes por hora.** Especificidade de 98,3% por janela vira 60 alarmes falsos por hora num monitor que avalia uma janela por segundo. Subir o limiar a 0,99 ainda deixa 23 por hora e derruba o recall para 0,60. Decidindo por gravação (alarme com duas janelas ou mais acima de 0,5), as 15 gravações de crise do teste são detectadas e uma das 60 sem crise dispara.

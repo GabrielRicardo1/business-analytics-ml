@@ -34,7 +34,7 @@ O extrato sai do CSV do curso com `python rfm.py dataset.csv`. Depois de mudar o
 
 ```
 python -m pytest projects/01-rfm-segmentation
-node --test projects/01-rfm-segmentation/dashboard/
+node --test projects/01-rfm-segmentation/dashboard/i18n.test.mjs
 ```
 
 Dados: Olist, CC BY-NC-SA 4.0.

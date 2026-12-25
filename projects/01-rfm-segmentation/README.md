@@ -34,7 +34,7 @@ The extract comes from the course CSV with `python rfm.py dataset.csv`. After ch
 
 ```
 python -m pytest projects/01-rfm-segmentation
-node --test projects/01-rfm-segmentation/dashboard/
+node --test projects/01-rfm-segmentation/dashboard/i18n.test.mjs
 ```
 
 Data: Olist, CC BY-NC-SA 4.0.

@@ -13,12 +13,12 @@ I followed the course's 15 steps, using the recording each window came from. Not
 | | course | here |
 |---|---|---|
 | split | windows drawn at random, no seed: every test window has siblings from the same recording in training | by recording (350/75/75), stratified by class |
-| logistic regression | 178 raw readings, AUC 0.55 | 0.51 on raw readings; 0.994 on six amplitude summaries |
+| logistic regression | 178 raw readings, AUC 0.55 | validation AUC 0.51 on raw readings; 0.994 on six amplitude summaries |
 | balancing | 50/50 undersampling | none: undersampling drops 60% of the training set, gives the same AUC and only shifts the threshold |
 | selection | keeps the tuned XGBoost even though its AUC is below the default one | bootstrap over recordings: XGBoost and the six-feature logistic regression are indistinguishable; tuning adds 0.001 |
-| evaluation | per-window metrics at a 0.5 threshold | test AUC 0.990, false alarms per hour and a per-recording decision |
+| evaluation | per-window metrics at a 0.5 threshold | test AUC 0.990 for XGBoost and 0.986 for the six-feature logistic regression, false alarms per hour and a per-recording decision |
 
-- **Why the linear model fails.** Each column is a position in the window and the wave can start anywhere: every position averages near zero in both classes, and what sets seizures apart is spread, five times larger. With standard deviation, line length and four other summaries, logistic regression reaches an AUC of 0.994.
+- **Why the linear model fails.** Each column is a position in the window and the wave can start anywhere: every position averages near zero in both classes, and what sets seizures apart is spread, five times larger. With standard deviation, line length and four other summaries, logistic regression reaches an AUC of 0.994 in validation, close to XGBoost (0.996). On the test set, logistic regression gets 0.986 and XGBoost 0.990.
 - **Splitting by recording changes little here.** Cross-validated AUC goes from 0.9956 (shuffled windows) to 0.9947 (recordings kept apart). The large-leakage hypothesis did not hold: seizure amplitude is similar across recordings.
 - **Where the errors are.** Almost every false alarm comes from recordings of the epileptogenic zone between seizures (6.4% of that class's windows); none from healthy volunteers.
 - **Alarms per hour.** A per-window specificity of 98.3% becomes 60 false alarms per hour for a monitor that scores one window per second. Raising the threshold to 0.99 still leaves 23 per hour and drops recall to 0.60. Deciding per recording (alarm when two or more windows pass 0.5), all 15 seizure recordings in the test set are caught and one of the 60 others fires.
