@@ -3,68 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
 <title data-i18n="meta.titulo">Segmentos RFM dos clientes da Olist</title>
 <meta name="description" data-i18n-attr="content:meta.descricao" content="Dashboard da segmentação RFM dos clientes da Olist, com o teste de recompra de cada segmento.">
-<script>try{if(localStorage.getItem("lang")==="en"){document.documentElement.lang="en";document.documentElement.classList.add("i18n-pending");setTimeout(function(){document.documentElement.classList.remove("i18n-pending")},3000)}}catch(e){}</script>
+<script>(function(h){var l;try{var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="pt"||q==="pt-BR"){l=q==="en"?"en":"pt-BR";localStorage.setItem("lang",l)}}catch(e){}try{l=l||localStorage.getItem("lang")}catch(e){}if(l==="en")h.lang="en";h.classList.add("i18n-pending");setTimeout(function(){h.classList.remove("i18n-pending")},3000)})(document.documentElement)</script>
+<link rel="canonical" href="https://gabrielricardo1.github.io/business-analytics-ml/projects/01-rfm-segmentation/dashboard/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Segmentos RFM dos clientes da Olist">
+<meta property="og:description" content="Dashboard da segmentação RFM dos clientes da Olist, com o teste de recompra de cada segmento.">
+<meta property="og:url" content="https://gabrielricardo1.github.io/business-analytics-ml/projects/01-rfm-segmentation/dashboard/">
+<meta property="og:image" content="https://gabrielricardo1.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portfólio de Gabriel Couto Ricardo">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2312161e'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23d4b06a' stroke-width='1.5'/%3E%3Ctext x='32' y='41.5' text-anchor='middle' font-family='Georgia, serif' font-size='25' letter-spacing='-1' fill='%23f4f1ea'%3EG%3Ctspan fill='%23d4b06a'%3ER%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-.viz-root {
+/* Frame from the portfolio (gabrielricardo1.github.io): paper, ink and brass, Newsreader and Geist.
+   The fonts are cut to what the page uses; fonts/OFL.txt has the license. */
+@font-face { font-family: Newsreader; src: url(fonts/newsreader.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: Newsreader; src: url(fonts/newsreader-italic-r.woff2) format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; unicode-range: U+47, U+52; }
+@font-face { font-family: Geist; src: url(fonts/geist.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url(fonts/geist-mono-lang.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+20, U+2D, U+42, U+45, U+4E, U+50, U+52, U+54, U+7C; }
+/* system fonts with the metrics of the two above, so the text does not move when they arrive */
+@font-face { font-family: "Newsreader fallback"; src: local("Georgia"); size-adjust: 101.92%; ascent-override: 72.61%; descent-override: 26.49%; line-gap-override: 0%; }
+@font-face { font-family: "Geist fallback"; src: local("Arial"), local("ArialMT"); size-adjust: 101.69%; ascent-override: 99.32%; descent-override: 29.5%; line-gap-override: 0%; }
+:root {
   color-scheme: light;
-  --surface-0: #f6f6f4;
-  --surface-1: #ffffff;
-  --border: #e3e3e0;
-  --grid: #ececea;
-  --text-primary: #191919;
-  --text-secondary: #666666;
-  --accent: #1b64be;
-  --mark: #257de0;
-  --mark-off: #c9cfd8;
-  --ref: #191919;
-  --seq-0: #f1f6fd; --seq-1: #cce3fd; --seq-2: #9dc8f7; --seq-3: #6aabf1; --seq-4: #338ced; --seq-5: #2370cd; --seq-6: #1757ac; --seq-7: #0e3d7e;
-  --ink-low: #191919; --ink-high: #ffffff;
+  --papel: #f4f1ea; --papel-2: #ece7dc; --papel-3: #e3ddcf; --branco: #fbfaf6;
+  --tinta: #12161e; --tinta-2: #2d333e; --tinta-3: #5a606c; --linha: #d9d2c3; --linha-forte: #bdb4a2;
+  --latao: #b08433; --latao-texto: #7a5a1a; --latao-claro: #d4b06a;
+  --serif: Newsreader, "Newsreader fallback", Georgia, serif;
+  --sans: Geist, "Geist fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, Consolas, monospace;
 }
-@media (prefers-color-scheme: dark) {
-  .viz-root {
-    color-scheme: dark;
-    --surface-0: #111111; --surface-1: #191919; --border: #2e2e2e; --grid: #262626;
-    --text-primary: #efefef; --text-secondary: #9c9c9c; --accent: #6aabf1;
-    --mark: #338ced; --mark-off: #3a3f47; --ref: #efefef;
-    --seq-0: #1d2633; --seq-1: #0e3d7e; --seq-2: #0f4a96; --seq-3: #1757ac; --seq-4: #1b64be; --seq-5: #2370cd; --seq-6: #338ced; --seq-7: #6aabf1;
-    --ink-low: #ffffff; --ink-high: #0b0b0b;
-  }
+.viz-root {
+  --surface-0: var(--papel);
+  --surface-1: var(--branco);
+  --border: var(--linha);
+  --grid: var(--papel-3);
+  --text-primary: var(--tinta);
+  --text-secondary: var(--tinta-3);
+  --accent: var(--latao-texto);
+  /* data: petrol green, as in the portfolio charts; grey for what is not selected */
+  --mark: #2e6e6a;
+  --mark-off: #c4bcab;
+  --ref: var(--tinta);
+  /* 0-3 take dark text, 4-7 light text: at least 6.2:1 and 5.7:1 */
+  --seq-0: #edf3ef; --seq-1: #bed8d2; --seq-2: #90bdb6; --seq-3: #5fa39a; --seq-4: #2e6e6a; --seq-5: #245753; --seq-6: #1a403d; --seq-7: #102b28;
+  --ink-low: var(--tinta); --ink-high: var(--branco);
 }
 * { box-sizing: border-box; }
-body { margin: 0; }
-.viz-root {
-  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  background: var(--surface-0); color: var(--text-primary); min-height: 100vh;
-}
-.page { max-width: 1180px; margin: 0 auto; padding: 28px 20px 48px; }
-h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.01em; }
-h2 { font-size: 15px; margin: 0 0 10px; }
-.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-.lang { display: flex; align-items: center; gap: 2px; flex-shrink: 0; font-size: 13px; color: var(--text-secondary); }
-.lang button {
-  font: inherit; color: var(--text-secondary); background: none; cursor: pointer;
-  border: 1px solid transparent; border-radius: 6px; padding: 4px 8px;
-}
-.lang button:hover { color: var(--accent); }
-.lang button[aria-pressed="true"] { color: var(--accent); background: var(--surface-1); border-color: var(--border); font-weight: 600; }
-button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+body { margin: 0; background: var(--papel); color: var(--tinta-2); font: 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
 .i18n-pending body { visibility: hidden; }
-.sub { color: var(--text-secondary); margin: 0 0 20px; max-width: 800px; }
-.footer a { color: var(--accent); }
-.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
-.filters { display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: center; padding: 12px 16px; margin-bottom: 14px; }
+.viz-root { background: var(--surface-0); color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column; }
+.wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding-inline: 20px; }
+a { color: var(--latao-texto); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--tinta); }
+:focus-visible { outline: 2px solid var(--latao); outline-offset: 2px; border-radius: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* top bar: back to the portfolio on the left, language on the right */
+.topo { border-bottom: 1px solid var(--linha); }
+.topo .wrap { display: flex; align-items: center; gap: 12px; min-height: 64px; }
+.marca { display: flex; align-items: center; gap: 12px; min-height: 44px; margin-right: auto; min-width: 0; color: var(--tinta); text-decoration: none; }
+.mono-gr {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px;
+  border: 1px solid var(--tinta); border-radius: 50%; font: 420 1rem/1 var(--serif); letter-spacing: -.04em;
+  transition: background .3s, color .3s;
+}
+.mono-gr i { color: var(--latao-texto); transition: color .3s; }
+.marca:hover { color: var(--tinta); }
+.marca:hover .mono-gr { background: var(--tinta); color: var(--papel); }
+.marca:hover .mono-gr i { color: var(--latao-claro); }
+.curso { font-size: 14px; font-weight: 500; line-height: 1.3; letter-spacing: -.005em; }
+.marca:hover .curso { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.lang { display: flex; align-items: center; flex: none; font: 500 12px/1 var(--mono); letter-spacing: .06em; color: var(--linha-forte); margin-right: -6px; }
+.lang button { position: relative; min-height: 38px; min-width: 36px; padding: 0 6px; border: 0; background: none; color: var(--tinta-3); font: inherit; letter-spacing: inherit; cursor: pointer; }
+.lang button:hover { color: var(--tinta); }
+/* the active language follows <html lang>, so it is right on the first paint */
+html:not([lang="en"]) .lang [data-lang="pt-BR"], html[lang="en"] .lang [data-lang="en"] { color: var(--tinta); font-weight: 600; }
+html:not([lang="en"]) .lang [data-lang="pt-BR"]::after, html[lang="en"] .lang [data-lang="en"]::after {
+  content: ""; position: absolute; left: 50%; bottom: 6px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--latao);
+}
+@media (max-width: 480px) { .curso { font-size: 13px; } .topo .wrap { gap: 8px; } .marca { gap: 10px; } }
+
+.page { flex: 1; padding-block: 30px 40px; }
+h1 { font: 420 clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem)/1.08 var(--serif); letter-spacing: -.018em; color: var(--tinta); margin: 0 0 12px; text-wrap: balance; }
+h2 { font: 450 1.25rem/1.2 var(--serif); letter-spacing: -.01em; color: var(--tinta); margin: 0 0 10px; }
+.sub { color: var(--text-secondary); font-size: 16px; margin: 0 0 22px; max-width: 800px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: center; padding: 12px 16px; margin-bottom: 16px; }
 .group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .group > span:first-child { font-size: 13px; color: var(--text-secondary); margin-right: 4px; }
 .option {
-  font: inherit; font-size: 13.5px; color: var(--text-primary); background: var(--surface-0); cursor: pointer;
-  border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px;
+  font: inherit; font-size: 13.5px; color: var(--tinta-2); background: var(--surface-1); cursor: pointer;
+  border: 1px solid var(--linha-forte); border-radius: 99px; min-height: 32px; padding: 4px 12px;
 }
-.option[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.option:hover { border-color: var(--tinta); color: var(--tinta); }
+.option[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--branco); }
 .summary { margin: 0 0 16px; font-size: 15.5px; }
-.summary b { font-variant-numeric: tabular-nums; }
+.summary b { font-variant-numeric: tabular-nums; color: var(--tinta); }
 .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
 @media (max-width: 860px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
 .note { color: var(--text-secondary); font-size: 13px; margin: -4px 0 12px; }
@@ -81,8 +123,9 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent
 .bar[aria-pressed="true"] .label { font-weight: 650; }
 .bar .val { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .bar .val small { color: var(--text-secondary); margin-left: 6px; font-size: 12px; }
-@media (max-width: 460px) { .bar { grid-template-columns: 116px minmax(0, 1fr) 84px; gap: 6px; } .bar .val small { display: none; } }
-#detail h2 { font-size: 18px; margin-bottom: 12px; }
+/* phone: the share leaves the screen but stays in the button's name */
+@media (max-width: 460px) { .bar { grid-template-columns: 116px minmax(0, 1fr) 84px; gap: 6px; } .bar .val small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
+#detail h2 { font-size: 1.5rem; margin-bottom: 12px; }
 #detail dl { margin: 0; }
 #detail dt { font-size: 12.5px; color: var(--text-secondary); margin-top: 12px; }
 #detail dt:first-child { margin-top: 0; }
@@ -95,7 +138,8 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent
 .heat td { text-align: center; padding: 12px 4px; border-radius: 4px; font-variant-numeric: tabular-nums; position: relative; }
 .heat td { color: var(--ink-low); }
 .heat td.high { color: var(--ink-high); }
-.heat td.on { outline: 2px solid var(--ref); outline-offset: -2px; }
+/* dark ring with a light one inside: visible on the lightest and on the darkest cell */
+.heat td.on { box-shadow: inset 0 0 0 2px var(--tinta), inset 0 0 0 4px var(--branco); }
 .heat .axis { font-size: 12px; color: var(--text-secondary); }
 @media (max-width: 480px) {
   .heat { font-size: 11px; border-spacing: 2px; }
@@ -111,32 +155,66 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent
 #g-rebuy rect.m { fill: var(--mark-off); }
 #g-rebuy rect.m.on { fill: var(--mark); }
 #g-rebuy rect.hit { fill: transparent; cursor: pointer; }
-.table-scroll { overflow-x: auto; }
+
+/* wide table: shadow on the side that still has columns to show */
+.table-scroll {
+  position: relative; overflow-x: auto;
+  background:
+    linear-gradient(to right, var(--surface-1) 30%, rgba(251, 250, 246, 0)) left / 32px 100% no-repeat local,
+    linear-gradient(to left, var(--surface-1) 30%, rgba(251, 250, 246, 0)) right / 32px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(18, 22, 30, .22), rgba(18, 22, 30, 0)) left / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(18, 22, 30, .22), rgba(18, 22, 30, 0)) right / 14px 100% no-repeat scroll;
+}
 table.segs { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-table.segs th { text-align: left; font-weight: 600; color: var(--text-secondary); font-size: 12px; border-bottom: 1px solid var(--border); padding: 6px 8px; vertical-align: bottom; }
-table.segs td { padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+table.segs th { text-align: left; font-weight: 600; color: var(--text-secondary); font-size: 12px; border-bottom: 1px solid var(--tinta); padding: 6px 8px; vertical-align: bottom; }
+table.segs td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
 table.segs td.n, table.segs th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 table.segs td.act { color: var(--text-secondary); min-width: 260px; }
-table.segs tr.on td:first-child { font-weight: 650; }
-.footer { color: var(--text-secondary); font-size: 12.5px; margin-top: 22px; max-width: 900px; }
+table.segs tr.on td:first-child { font-weight: 650; box-shadow: inset 3px 0 var(--latao); }
+/* phone: one block per segment, each number with its column name */
+@media (max-width: 600px) {
+  table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+  table.stack tr { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  table.stack td { border: 0; padding: 3px 0; min-width: 0; }
+  table.stack td:first-child { font-size: 15px; color: var(--tinta); padding-bottom: 6px; }
+  table.segs tr.on td:first-child { box-shadow: none; }
+  table.stack td.n { display: flex; justify-content: space-between; gap: 16px; }
+  table.stack td.n:empty { display: none; }
+  table.stack td[data-label]::before { content: attr(data-label); color: var(--text-secondary); font-size: 12.5px; text-align: left; white-space: normal; }
+  table.stack td.act::before { display: block; margin-top: 4px; }
+}
+
+.rodape { border-top: 1px solid var(--linha); }
+.rodape .wrap { padding-block: 20px 32px; }
+.footer { color: var(--text-secondary); font-size: 12.5px; margin: 0; max-width: 900px; }
+.assinatura { margin: 12px 0 0; font-size: 13px; color: var(--tinta-2); }
 .tip {
   position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
   border: 1px solid var(--border); border-radius: 6px; padding: 6px 9px; font-size: 13px;
-  box-shadow: 0 4px 14px rgba(0,0,0,.12); display: none; z-index: 10; max-width: 280px;
+  box-shadow: 0 4px 14px rgba(18, 22, 30, .14); display: none; z-index: 10; max-width: 280px;
 }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 <div class="viz-root">
-<div class="page">
-  <div class="top">
-    <h1 data-i18n="titulo">Segmentos RFM dos clientes da Olist</h1>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="https://gabrielricardo1.github.io/projetos/business-analytics-ml/">
+      <span class="mono-gr" aria-hidden="true">G<i>R</i></span>
+      <span class="curso"><span class="sr" data-i18n="topo.marca">Portfólio de Gabriel Couto Ricardo:</span> <span data-i18n="topo.curso">Business analytics e machine learning</span></span>
+    </a>
     <div class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:idioma.grupo">
-      <button type="button" lang="pt-BR" data-lang="pt-BR" aria-label="Português (Brasil)" aria-pressed="true">PT-BR</button>
+      <button type="button" lang="pt-BR" data-lang="pt-BR" aria-pressed="true">PT-BR<span class="sr"> Português (Brasil)</span></button>
       <span aria-hidden="true">|</span>
-      <button type="button" lang="en" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" lang="en" data-lang="en" aria-pressed="false">EN<span class="sr"> English</span></button>
     </div>
   </div>
+</header>
+
+<main class="page wrap">
+  <h1 data-i18n="titulo">Segmentos RFM dos clientes da Olist</h1>
   <p class="sub" data-i18n="subtitulo">Clientes de um marketplace brasileiro que compraram entre setembro de 2016 e agosto de 2018, segmentados por recência, frequência e valor. Escolha uma região ou clique num segmento para ver a regra, os números e o que fazer com ele.</p>
 
   <div class="card filters">
@@ -179,25 +257,30 @@ table.segs tr.on td:first-child { font-weight: 650; }
   </div>
 
   <section class="card">
-    <h2 data-i18n="tabela.titulo">Todos os segmentos</h2>
-    <div class="table-scroll">
-      <table class="segs">
-        <thead><tr>
-          <th data-i18n="tabela.segmento">Segmento</th>
-          <th class="n" data-i18n="tabela.clientes">Clientes</th>
-          <th class="n" data-i18n="tabela.receita">Receita</th>
-          <th class="n" data-i18n="tabela.ticket">Gasto médio</th>
-          <th class="n" data-i18n="tabela.recencia">Dias desde a última compra</th>
-          <th class="n" data-i18n="tabela.recompra">Recompra em seis meses</th>
-          <th data-i18n="tabela.acao">O que fazer</th>
+    <h2 id="segs-title" data-i18n="tabela.titulo">Todos os segmentos</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="segs-title">
+      <table class="segs stack" role="table" aria-labelledby="segs-title">
+        <thead role="rowgroup"><tr role="row">
+          <th role="columnheader" data-i18n="tabela.segmento">Segmento</th>
+          <th role="columnheader" class="n" data-i18n="tabela.clientes">Clientes</th>
+          <th role="columnheader" class="n" data-i18n="tabela.receita">Receita</th>
+          <th role="columnheader" class="n" data-i18n="tabela.ticket">Gasto médio</th>
+          <th role="columnheader" class="n" data-i18n="tabela.recencia">Dias desde a última compra</th>
+          <th role="columnheader" class="n" data-i18n="tabela.recompra">Recompra em seis meses</th>
+          <th role="columnheader" data-i18n="tabela.acao">O que fazer</th>
         </tr></thead>
-        <tbody id="rows" data-i18n-js></tbody>
+        <tbody id="rows" role="rowgroup" data-i18n-js></tbody>
       </table>
     </div>
   </section>
+</main>
 
-  <p class="footer" data-i18n-html="rodape">Dados: <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Brazilian E-Commerce Public Dataset by Olist</a> (CC BY-NC-SA 4.0), na versão preparada pela Data Science Academy, com pedidos cancelados fora. Data de referência: 4/9/2018. Cálculo, testes e notebook no <a href="https://github.com/GabrielRicardo1/business-analytics-ml/tree/main/projects/01-rfm-segmentation">projeto 1 do repositório business-analytics-ml</a>.</p>
-</div>
+<footer class="rodape">
+  <div class="wrap">
+    <p class="footer" data-i18n-html="rodape">Dados: <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Brazilian E-Commerce Public Dataset by Olist</a> (CC BY-NC-SA 4.0), na versão preparada pela Data Science Academy, com pedidos cancelados fora. Data de referência: 4/9/2018. Cálculo, testes e notebook no <a href="https://github.com/GabrielRicardo1/business-analytics-ml/tree/main/projects/01-rfm-segmentation">projeto 1 do repositório business-analytics-ml</a>.</p>
+    <p class="assinatura" data-i18n-html="rodape.assinatura">Gabriel Couto Ricardo · <a href="https://gabrielricardo1.github.io/">Portfólio</a> · <a href="https://www.linkedin.com/in/gabrielcoutoricardo/">LinkedIn</a> · <a href="https://github.com/GabrielRicardo1/business-analytics-ml">Código</a></p>
+  </div>
+</footer>
 <div class="tip" id="tip" role="tooltip"></div>
 </div>
 
@@ -269,6 +352,7 @@ table.segs tr.on td:first-child { font-weight: 650; }
     $('summary').innerHTML = t('resumo', { clientes: int(all.customers), receita: brlShort(all.revenue), recorrentes: pct(all.repeatShare) });
   }
 
+  // the button's name is its visible text (segment, value, share), plus "of the total" for screen readers
   function drawBars(seg) {
     const key = state.measure;
     const max = Math.max(...D.segments.map((s) => seg[s][key]), 1);
@@ -276,11 +360,10 @@ table.segs tr.on td:first-child { font-weight: 650; }
       const o = seg[s];
       const share = key === 'customers' ? o.customersShare : o.revenueShare;
       const value = key === 'customers' ? int(o.customers) : brlShort(o.revenue);
-      const aria = t('barra.aria', { nome: segName(s), valor: value, pct: pct(share) });
-      return `<button type="button" class="bar" data-segment="${s}" aria-pressed="${s === state.segment}" aria-label="${esc(aria)}">
+      return `<button type="button" class="bar" data-segment="${s}" aria-pressed="${s === state.segment}">
         <span class="label">${esc(segName(s))}</span>
-        <span class="track"><div style="width:${(100 * o[key] / max).toFixed(2)}%"></div></span>
-        <span class="val">${value}<small>${pct(share)}</small></span></button>`;
+        <span class="track" aria-hidden="true"><div style="width:${(100 * o[key] / max).toFixed(2)}%"></div></span>
+        <span class="val">${value} <small>${pct(share)}<span class="sr"> ${esc(t('barra.doTotal'))}</span></small></span></button>`;
     }).join('');
   }
 
@@ -306,22 +389,18 @@ table.segs tr.on td:first-child { font-weight: 650; }
   }
 
   // ---- recency x spend grid
-  const dark = window.matchMedia('(prefers-color-scheme: dark)');
-  dark.addEventListener('change', () => draw());
-
   function drawHeat(cells) {
     const all = A.grid(D, cells, null, state.measure);
     const mine = A.grid(D, cells, state.segment);
     const counts = A.grid(D, cells);
     const revenue = A.grid(D, cells, null, 'revenue');
     const max = Math.max(...all.flat(), 1);
-    const head = `<tr><th></th>${[1, 2, 3, 4].map((q) => `<th scope="col">${esc(quartileLabel(q))}</th>`).join('')}</tr>`;
+    const head = `<tr><th scope="col"><span class="sr">${esc(t('grade.linhas'))}</span></th>${[1, 2, 3, 4].map((q) => `<th scope="col">${esc(quartileLabel(q))}</th>`).join('')}</tr>`;
     const body = D.r_bands.map((band, i) => `<tr><th scope="row">${esc(t('faixa.' + band))}</th>${all[i].map((n, j) => {
       const level = n ? Math.min(7, 1 + Math.floor(6.999 * n / max)) : 0;
       const tipText = t('dica.celula', { clientes: int(counts[i][j]), receita: brlShort(revenue[i][j]), faixa: t('faixa.' + band), quartil: quartileLabel(j + 1) });
-      const high = dark.matches ? level >= 6 : level >= 4;
       const shown = state.measure === 'customers' ? int(n) : brlShort(n);
-      return `<td style="background:var(--seq-${level})" class="${high ? 'high' : ''} ${mine[i][j] ? 'on' : ''}" data-tip="${esc(tipText)}">${shown}</td>`;
+      return `<td style="background:var(--seq-${level})" class="${level >= 4 ? 'high' : ''} ${mine[i][j] ? 'on' : ''}" data-tip="${esc(tipText)}">${shown}</td>`;
     }).join('')}</tr>`).join('');
     $('heat').innerHTML = `<caption class="axis" style="caption-side:bottom;text-align:right;padding-top:6px">${esc(t('grade.linhas'))} / ${esc(t('grade.colunas'))}</caption>${head}${body}`;
   }
@@ -389,19 +468,20 @@ table.segs tr.on td:first-child { font-weight: 650; }
   });
   $('g-rebuy').addEventListener('mouseleave', hideTip);
 
-  // ---- table
+  // ---- table (data-label: column name shown beside each value on phones)
   function drawTable(seg) {
     const rebuy = A.repurchase(D, state.cutoff, state.region);
+    const cell = (key, value, cls) => `<td role="cell"${cls ? ` class="${cls}"` : ''} data-label="${esc(t(key))}">${value}</td>`;
     $('rows').innerHTML = D.segments.map((s) => {
       const o = seg[s], r = rebuy.segments[s];
-      return `<tr class="${s === state.segment ? 'on' : ''}">
-        <td>${esc(segName(s))}</td>
-        <td class="n">${int(o.customers)}</td>
-        <td class="n">${brlShort(o.revenue)}</td>
-        <td class="n">${o.customers ? brl(o.ticket, { maximumFractionDigits: 0 }) : ''}</td>
-        <td class="n">${o.customers ? int(o.recencyMean) : ''}</td>
-        <td class="n">${r.rate === null ? '' : pct(r.rate)}</td>
-        <td class="act">${esc(t('seg.' + s + '.acao'))}</td></tr>`;
+      return `<tr role="row" class="${s === state.segment ? 'on' : ''}">
+        <td role="cell">${esc(segName(s))}</td>
+        ${cell('tabela.clientes', int(o.customers), 'n')}
+        ${cell('tabela.receita', brlShort(o.revenue), 'n')}
+        ${cell('tabela.ticket', o.customers ? brl(o.ticket, { maximumFractionDigits: 0 }) : '', 'n')}
+        ${cell('tabela.recencia', o.customers ? int(o.recencyMean) : '', 'n')}
+        ${cell('tabela.recompra', r.rate === null ? '' : pct(r.rate), 'n')}
+        ${cell('tabela.acao', esc(t('seg.' + s + '.acao')), 'act')}</tr>`;
     }).join('');
   }
 
@@ -424,6 +504,7 @@ table.segs tr.on td:first-child { font-weight: 650; }
   let resizeTimer;
   window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => drawRebuy(A.repurchase(D, state.cutoff, state.region)), 120); });
   draw();
+  window.i18n.ready();
 })();
 </script>
 </body>

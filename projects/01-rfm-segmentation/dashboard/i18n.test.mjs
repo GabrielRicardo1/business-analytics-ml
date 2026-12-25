@@ -17,8 +17,8 @@ const CONFIG = {
   scripts: [],
   // keys built at run time from data.js values
   dynamicKeys: ['seg.', 'regiao.', 'corte.', 'faixa.', 'quartil.'],
-  // text that is not translated: the language names in the switch
-  allowed: ['PT-BR', 'EN', 'Português (Brasil)', 'English'],
+  // text that is not translated: the language names in the switch and the GR monogram
+  allowed: ['PT-BR', 'EN', 'Português (Brasil)', 'English', 'G', 'R'],
   differentNumbers: [],
 };
 
