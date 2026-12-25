@@ -65,7 +65,25 @@
     return { segments: out, customers, buyers, rate: customers ? buyers / customers : 0 };
   }
 
-  const api = { cellsFor, totals, bySegment, grid, repurchase };
+  // 95% Wilson interval for buyers / customers
+  function wilson(buyers, customers, z = 1.96) {
+    if (!customers) return null;
+    const p = buyers / customers, z2 = z * z, n = customers;
+    const center = (p + z2 / (2 * n)) / (1 + z2 / n);
+    const half = (z / (1 + z2 / n)) * Math.sqrt(p * (1 - p) / n + z2 / (4 * n * n));
+    return { low: Math.max(0, center - half), high: Math.min(1, center + half) };
+  }
+
+  // a segment's repurchase against the whole selection in the same cutoff:
+  // 'above' or 'below' only when the selection's rate is outside the segment's 95% interval
+  function compare(segment, baseRate) {
+    if (!segment.customers) return null;
+    const ci = wilson(segment.buyers, segment.customers);
+    const verdict = baseRate < ci.low ? 'above' : baseRate > ci.high ? 'below' : 'same';
+    return { verdict, low: ci.low, high: ci.high, ratio: baseRate ? segment.rate / baseRate : null };
+  }
+
+  const api = { cellsFor, totals, bySegment, grid, repurchase, wilson, compare };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else global.RFM = api;
 })(typeof window !== 'undefined' ? window : globalThis);

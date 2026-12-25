@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="meta.titulo">Segmentos RFM dos clientes da Olist</title>
 <meta name="description" data-i18n-attr="content:meta.descricao" content="Dashboard da segmentação RFM dos clientes da Olist, com o teste de recompra de cada segmento.">
-<script>(function(h){var l;try{var q=new URLSearchParams(location.search).get("lang");if(q==="en"||q==="pt"||q==="pt-BR"){l=q==="en"?"en":"pt-BR";localStorage.setItem("lang",l)}}catch(e){}try{l=l||localStorage.getItem("lang")}catch(e){}if(l==="en")h.lang="en";h.classList.add("i18n-pending");setTimeout(function(){h.classList.remove("i18n-pending")},3000)})(document.documentElement)</script>
+<script>(function(h){var m={en:"en",pt:"pt-BR","pt-br":"pt-BR"},l=null;try{var q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();if(m.hasOwnProperty(q)){l=m[q];localStorage.setItem("lang",l)}}catch(e){}try{l=l||localStorage.getItem("lang")}catch(e){}if(l==="en"){h.lang="en";h.classList.add("i18n-pending");setTimeout(function(){h.classList.remove("i18n-pending")},1500)}})(document.documentElement)</script>
 <link rel="canonical" href="https://gabrielricardo1.github.io/business-analytics-ml/projects/01-rfm-segmentation/dashboard/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -215,7 +215,7 @@ table.segs tr.on td:first-child { font-weight: 650; box-shadow: inset 3px 0 var(
 
 <main class="page wrap">
   <h1 data-i18n="titulo">Segmentos RFM dos clientes da Olist</h1>
-  <p class="sub" data-i18n="subtitulo">Clientes de um marketplace brasileiro que compraram entre setembro de 2016 e agosto de 2018, segmentados por recência, frequência e valor. Escolha uma região ou clique num segmento para ver a regra, os números e o que fazer com ele.</p>
+  <p class="sub" data-i18n="subtitulo">Clientes de um marketplace brasileiro que compraram entre setembro de 2016 e setembro de 2018, segmentados por recência, frequência e valor. Escolha uma região ou clique num segmento para ver a regra, os números e o que fazer com ele.</p>
 
   <div class="card filters">
     <div class="group" role="group" aria-labelledby="lbl-region">
@@ -379,9 +379,18 @@ table.segs tr.on td:first-child { font-weight: 650; box-shadow: inset 3px 0 var(
           pctReceita: pct(o.revenueShare), ticket: brl(o.ticket, { maximumFractionDigits: 0 }), recencia: int(o.recencyMean),
         })
       : t('detalhe.vazio');
-    const rebuyText = r.rate === null
+    let rebuyText = r.rate === null
       ? t('detalhe.recompra.vazio', { corte })
       : t('detalhe.recompra', { corte, taxa: pct(r.rate), base: pct(rebuy.rate) });
+    // computed for the chosen cutoff and region, so the text never claims a gap the data does not show
+    const cmp = A.compare(r, rebuy.rate);
+    if (cmp) {
+      const vars = { min: pct(cmp.low), max: pct(cmp.high), clientes: int(r.customers),
+        razao: cmp.ratio === null ? '' : window.i18n.number(cmp.ratio, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) };
+      if (cmp.verdict === 'above') rebuyText += ' ' + t('detalhe.comparacao.acima', vars);
+      else if (cmp.verdict === 'below') rebuyText += ' ' + t('detalhe.comparacao.abaixo', vars);
+      else rebuyText += ' ' + t('detalhe.comparacao.igual', vars);
+    }
     $('detail').innerHTML = `<h2>${esc(segName(s))}</h2>
       <dl><dt>${esc(t('detalhe.regra'))}</dt><dd>${esc(t('seg.' + s + '.regra'))}</dd>
       <dt>${esc(t('detalhe.acao'))}</dt><dd>${esc(t('seg.' + s + '.acao'))}</dd></dl>

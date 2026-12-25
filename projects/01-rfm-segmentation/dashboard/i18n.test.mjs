@@ -260,3 +260,21 @@ test('repurchase rates match the backtest in the notebook', () => {
   assert.equal(r.segments.repeat_active.customers, 723);
   assert.equal(A.repurchase(DATA, '2017-09-01', 'all').segments.inactive.rate, null);
 });
+
+// The detail card says "more" or "less than average" only when the selection's rate is outside the
+// segment's 95% interval, so small groups (16 repeat buyers going cold in Sep/2017) get no verdict.
+test('segment against average follows the data of each cutoff', () => {
+  const verdict = (cutoff, seg, region = 'all') => {
+    const r = A.repurchase(DATA, cutoff, region);
+    return A.compare(r.segments[seg], r.rate)?.verdict ?? null;
+  };
+  assert.equal(verdict('2018-03-01', 'repeat_active'), 'above');
+  assert.equal(verdict('2018-03-01', 'repeat_lapsing'), 'above');
+  assert.equal(verdict('2018-03-01', 'high_value_lapsing'), 'below');
+  assert.equal(verdict('2018-02-01', 'high_value_lapsing'), 'below');
+  assert.equal(verdict('2017-09-01', 'repeat_lapsing'), 'same');
+  assert.equal(verdict('2017-09-01', 'high_value_lapsing'), 'same');
+  assert.equal(verdict('2017-09-01', 'inactive'), null);
+  const ci = A.wilson(46, 723);
+  assert.ok(Math.abs(ci.low - 0.0480) < 0.0005 && Math.abs(ci.high - 0.0838) < 0.0005, JSON.stringify(ci));
+});
