@@ -4,4 +4,4 @@ torch>=2.6
 transformers>=5.0
 sentencepiece
 langid
-streamlit>=1.40
+streamlit>=1.69.0
