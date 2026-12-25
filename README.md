@@ -41,6 +41,8 @@ node --test projects/01-rfm-segmentation/dashboard/i18n.test.mjs
 jupyter lab
 ```
 
+To reproduce the notebooks with the same package versions they were run with, install with `pip install -r requirements.txt -c constraints.txt`; the CI keeps using the latest versions.
+
 The warehouse tests need a PostgreSQL reachable through `WAREHOUSE_DSN` and are skipped without one; CI runs them against a Postgres service container.
 
 Projects 9 and 12 have their own `requirements.txt` for the app and notebook (Streamlit, sentence-transformers or transformers, which pull in torch); their tests run without them, and the ones that need the model are skipped.
