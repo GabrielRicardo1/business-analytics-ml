@@ -1,6 +1,6 @@
 # on top of the repository's requirements.txt; CPU-only torch is enough:
 # pip install torch --index-url https://download.pytorch.org/whl/cpu
-torch>=2.6
+torch>=2.16.0
 transformers>=5.0
 sentencepiece
 langid
